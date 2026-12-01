@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+module relay
+
+record TaskId { value: u64 }
+record Budget { steps: u64 bytes: u64 }
+
+export function taskIdValid(id: TaskId): bool { return id.value != 0 as u64 }
+export function queueCapacityValid(capacity: usize): bool { return capacity > 0 as usize && capacity <= 1048576 as usize }
+export function cancellationRequested(flag: bool): bool { return flag }
+export function budgetValid(budget: Budget): bool { return budget.steps > 0 as u64 && budget.bytes > 0 as u64 }
+export function retryDelayValid(milliseconds: u64): bool { return milliseconds <= 86400000 as u64 }
