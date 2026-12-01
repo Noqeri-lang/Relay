@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+module relay_test
+
+export function relaySmoke(): bool {
+    let id = TaskId { value: 1 as u64 }
+    let budget = Budget { steps: 100 as u64 bytes: 4096 as u64 }
+    return taskIdValid(id) && queueCapacityValid(64 as usize) && cancellationRequested(true) && budgetValid(budget) && retryDelayValid(1000 as u64)
+}
